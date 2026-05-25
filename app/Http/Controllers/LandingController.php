@@ -1,0 +1,202 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+
+class LandingController extends Controller
+{
+    public function index()
+    {
+        $templates = [
+            [
+                'name'       => 'Floral Romance',
+                'slug'       => 'floral-romance',
+                'theme'      => 'floral',
+                'badge'      => 'Best Seller',
+                'badge_class'=> '',
+                'ornament'   => '✿',
+                'deco'       => '✦ ✦ ✦',
+                'groom'      => 'Rania',
+                'bride'      => 'Farhan',
+                'date'       => '14 · 02 · 2025',
+                'style'      => 'Romantic · Feminine · Floral',
+                'price'      => '149K',
+            ],
+            [
+                'name'       => 'Dark Elegance',
+                'slug'       => 'dark-elegance',
+                'theme'      => 'dark',
+                'badge'      => 'Premium',
+                'badge_class'=> '',
+                'ornament'   => '◈',
+                'deco'       => '— ◆ —',
+                'groom'      => 'Dinda',
+                'bride'      => 'Aryan',
+                'date'       => '21 · 06 · 2025',
+                'style'      => 'Luxury · Formal · Timeless',
+                'price'      => '199K',
+            ],
+            [
+                'name'       => 'Garden Party',
+                'slug'       => 'garden-party',
+                'theme'      => 'sage',
+                'badge'      => 'Baru',
+                'badge_class'=> 'new',
+                'ornament'   => '❧',
+                'deco'       => '🌿',
+                'groom'      => 'Lestari',
+                'bride'      => 'Bagas',
+                'date'       => '07 · 09 · 2025',
+                'style'      => 'Natural · Fresh · Greenery',
+                'price'      => '149K',
+            ],
+            [
+                'name'       => 'Gold Luxe',
+                'slug'       => 'gold-luxe',
+                'theme'      => 'gold',
+                'badge'      => 'Hot',
+                'badge_class'=> 'hot',
+                'ornament'   => '❦',
+                'deco'       => '✦ ✦',
+                'groom'      => 'Sekar',
+                'bride'      => 'Rizal',
+                'date'       => '12 · 12 · 2025',
+                'style'      => 'Opulent · Golden · Glamorous',
+                'price'      => '179K',
+            ],
+            [
+                'name'       => 'Midnight Navy',
+                'slug'       => 'midnight-navy',
+                'theme'      => 'navy',
+                'badge'      => null,
+                'badge_class'=> '',
+                'ornament'   => '✦',
+                'deco'       => '· · ✦ · ·',
+                'groom'      => 'Aulia',
+                'bride'      => 'Hendra',
+                'date'       => '03 · 05 · 2025',
+                'style'      => 'Bold · Celestial · Dramatic',
+                'price'      => '179K',
+            ],
+            [
+                'name'       => 'Blush & Rose',
+                'slug'       => 'blush-rose',
+                'theme'      => 'blush',
+                'badge'      => null,
+                'badge_class'=> '',
+                'ornament'   => '❀',
+                'deco'       => '✿ ✿ ✿',
+                'groom'      => 'Tasya',
+                'bride'      => 'Faisal',
+                'date'       => '28 · 03 · 2025',
+                'style'      => 'Sweet · Pastel · Feminine',
+                'price'      => '149K',
+            ],
+            [
+                'name'       => 'Minimal Serif',
+                'slug'       => 'minimal-serif',
+                'theme'      => 'minimal',
+                'badge'      => 'Populer',
+                'badge_class'=> '',
+                'ornament'   => null,
+                'deco'       => '—',
+                'groom'      => 'Nadia',
+                'bride'      => 'Galih',
+                'date'       => '19 · 07 · 2025',
+                'style'      => 'Clean · Modern · Minimalist',
+                'price'      => '129K',
+            ],
+            [
+                'name'       => 'Rustic Warmth',
+                'slug'       => 'rustic-warmth',
+                'theme'      => 'rustic',
+                'badge'      => 'Baru',
+                'badge_class'=> 'new',
+                'ornament'   => null,
+                'deco'       => '✦ ✦',
+                'groom'      => 'Maya',
+                'bride'      => 'Dodi',
+                'date'       => '15 · 10 · 2025',
+                'style'      => 'Earthy · Warm · Bohemian',
+                'price'      => '149K',
+            ],
+        ];
+
+        $testimonials = [
+            [
+                'text'     => 'Template Dark Elegance yang kami pilih benar-benar melampaui ekspektasi. Banyak tamu yang bertanya ini undangan buatan siapa — rasanya bangga banget.',
+                'initials' => 'DA',
+                'name'     => 'Dinda & Aryan',
+                'location' => 'Jakarta',
+                'date'     => 'Juni 2025',
+            ],
+            [
+                'text'     => 'Prosesnya mudah banget, dalam 2 jam undangan kami sudah jadi dan langsung bisa disebar. Tim supportnya juga responsif dan sabar melayani permintaan kami.',
+                'initials' => 'RF',
+                'name'     => 'Rania & Farhan',
+                'location' => 'Surabaya',
+                'date'     => 'Februari 2025',
+            ],
+            [
+                'text'     => 'RSVP digitalnya sangat membantu kami menghitung tamu. Tidak ada lagi repot broadcast WA ke ratusan orang hanya untuk tanya konfirmasi kehadiran.',
+                'initials' => 'LB',
+                'name'     => 'Lestari & Bagas',
+                'location' => 'Bandung',
+                'date'     => 'September 2025',
+            ],
+        ];
+
+        $packages = [
+            [
+                'name'    => 'Paket Basic',
+                'slug'    => 'basic',
+                'price'   => '129K',
+                'popular' => false,
+                'features'=> [
+                    '1 Template Pilihan',
+                    'Kustomisasi Nama & Tanggal',
+                    'RSVP Digital Dasar',
+                    'Google Maps Terintegrasi',
+                    'Aktif 6 Bulan',
+                    'Support via Email',
+                ],
+            ],
+            [
+                'name'    => 'Paket Premium',
+                'slug'    => 'premium',
+                'price'   => '199K',
+                'popular' => true,
+                'features'=> [
+                    'Semua Template Tersedia',
+                    'Kustomisasi Penuh (warna, font)',
+                    'RSVP + Data Management',
+                    'Galeri Foto & Video',
+                    'Musik Latar Personal',
+                    'Amplop Digital',
+                    'Countdown Timer',
+                    'Aktif 12 Bulan',
+                    'Support Prioritas 24/7',
+                ],
+            ],
+            [
+                'name'    => 'Paket Platinum',
+                'slug'    => 'platinum',
+                'price'   => '349K',
+                'popular' => false,
+                'features'=> [
+                    'Semua di Premium',
+                    'Desain Custom by Tim Kami',
+                    'Domain Custom (.com)',
+                    'Unlimited Revisi',
+                    'Cerita Cinta (Story Section)',
+                    'Tamu VIP & Dress Code Section',
+                    'Aktif Selamanya',
+                    'Dedicated Support Manager',
+                ],
+            ],
+        ];
+
+        return view('landing', compact('templates', 'testimonials', 'packages'));
+    }
+}
